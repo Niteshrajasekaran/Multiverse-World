@@ -102,6 +102,8 @@ namespace MultiverseWorld
 
         public void TakeDamage(int amount)
         {
+            var melee = GetComponent<MultiverseMeleeCombat>();
+            if (melee) amount = melee.MitigateDamage(amount);
             health = Mathf.Max(0, health - amount);
             if (health == 0)
             {
