@@ -35,15 +35,7 @@ namespace MultiverseWorld
             controller.height = 1.9f;
             controller.radius = 0.38f;
             controller.center = new Vector3(0f, 0.95f, 0f);
-            var visual = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            visual.name = "Wanderer - Placeholder Character";
-            visual.transform.SetParent(transform, false);
-            visual.transform.localPosition = new Vector3(0f, 0f, 0f);
-            visual.transform.localScale = new Vector3(0.72f, 0.95f, 0.72f);
-            Destroy(visual.GetComponent<Collider>());
-            var bodyMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-            bodyMaterial.color = new Color(0.12f, 0.62f, 0.82f);
-            visual.GetComponent<Renderer>().material = bodyMaterial;
+            MultiverseVisualFactory.CreatePlayer(transform);
             Cursor.lockState = CursorLockMode.Locked;
         }
 
