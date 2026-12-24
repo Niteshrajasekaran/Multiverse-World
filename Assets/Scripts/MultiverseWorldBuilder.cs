@@ -67,8 +67,14 @@ namespace MultiverseWorld
             enemy.name = name;
             enemy.transform.position = position;
             enemy.transform.localScale = new Vector3(1.15f, 1.2f, 1.15f);
-            var renderer = enemy.GetComponent<Renderer>();
-            renderer.material = MakeMaterial(new Color(0.45f, 0.08f, 0.7f), true);
+
+            // Keep the root capsule as the enemy hit collider, but show an assembled creature model.
+            var rootRenderer = enemy.GetComponent<Renderer>();
+            if (rootRenderer) rootRenderer.enabled = false;
+            var visualRoot = new GameObject(name + " - Visual Root");
+            visualRoot.transform.SetParent(enemy.transform, false);
+            visualRoot.transform.localPosition = Vector3.down;
+            MultiverseVisualFactory.CreateEnemy(visualRoot.transform, name);
             enemy.AddComponent<MultiverseEnemy>().displayName = name;
         }
 
