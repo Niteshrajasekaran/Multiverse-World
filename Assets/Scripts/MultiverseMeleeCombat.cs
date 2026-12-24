@@ -59,12 +59,12 @@ namespace MultiverseWorld
             attackTimer = Mathf.Max(0f, attackTimer - dt);
             comboWindow = Mathf.Max(0f, comboWindow - dt);
             dodgeCooldown = Mathf.Max(0f, dodgeCooldown - dt);
-            IsBlocking = Input.GetMouseButton(1) && stamina > 1f && dodgeTimer <= 0f;
+            IsBlocking = (Input.GetMouseButton(1) || MultiverseMobileControls.BlockHeld) && stamina > 1f && dodgeTimer <= 0f;
 
             if (IsBlocking) stamina = Mathf.Max(0f, stamina - 13f * dt);
-            if (Input.GetKeyDown(KeyCode.R)) LightAttack();
-            if (Input.GetKeyDown(KeyCode.F)) HeavyAttack();
-            if (Input.GetKeyDown(KeyCode.Q)) Dodge();
+            if (Input.GetKeyDown(KeyCode.R) || MultiverseMobileControls.LightPressed) LightAttack();
+            if (Input.GetKeyDown(KeyCode.F) || MultiverseMobileControls.HeavyPressed) HeavyAttack();
+            if (Input.GetKeyDown(KeyCode.Q) || MultiverseMobileControls.DodgePressed) Dodge();
 
             if (dodgeTimer > 0f)
             {
@@ -117,7 +117,7 @@ namespace MultiverseWorld
         private void Dodge()
         {
             if (dodgeCooldown > 0f || stamina < 22f || IsBlocking) return;
-            Vector3 input = transform.right * Input.GetAxisRaw("Horizontal") + transform.forward * Input.GetAxisRaw("Vertical");
+            Vector3 input = transform.right * transform.right * (Input.GetAxisRaw("Horizontal") + MultiverseMobileControls.MoveX) + transform.forward * (Input.GetAxisRaw("Vertical") + MultiverseMobileControls.MoveY);
             dodgeDirection = input.sqrMagnitude > 0.1f ? input.normalized : -transform.forward;
             dodgeTimer = 0.22f;
             dodgeCooldown = 0.85f;
