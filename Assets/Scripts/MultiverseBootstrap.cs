@@ -24,6 +24,8 @@ namespace MultiverseWorld
             player.AddComponent<MultiversePlayer>();
             player.AddComponent<MultiverseMeleeCombat>();
             player.AddComponent<MultiverseHUD>();
+            player.AddComponent<MultiverseMobileControls>();
+            player.AddComponent<MultiverseTutorial>();
             SpawnCamera(player.transform);
             for (int i = 0; i < 8; i++)
             {
