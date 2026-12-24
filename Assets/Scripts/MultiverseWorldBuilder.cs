@@ -22,12 +22,16 @@ namespace MultiverseWorld
                 pillar.transform.position = p + Vector3.up * (2f + (i % 4));
                 pillar.transform.localScale = new Vector3(1.4f, 2f + (i % 4), 1.4f);
                 pillar.GetComponent<Renderer>().material = stone;
-                var ring = GameObject.CreatePrimitive(PrimitiveType.Torus);
-                ring.name = "Rift Energy Ring";
-                ring.transform.position = p + Vector3.up * 5.2f;
-                ring.transform.localScale = Vector3.one * 2.4f;
-                ring.GetComponent<Renderer>().material = glow;
-                Object.Destroy(ring.GetComponent<Collider>());
+                for (int j = 0; j < 10; j++)
+                {
+                    float ringAngle = j * Mathf.PI * 2f / 10f;
+                    var shard = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    shard.name = "Rift Ring Shard";
+                    shard.transform.position = p + Vector3.up * 5.2f + new Vector3(Mathf.Cos(ringAngle), 0f, Mathf.Sin(ringAngle)) * 2.4f;
+                    shard.transform.localScale = Vector3.one * 0.42f;
+                    shard.GetComponent<Renderer>().material = glow;
+                    Object.Destroy(shard.GetComponent<Collider>());
+                }
             }
             for (int i = 0; i < 45; i++)
             {
