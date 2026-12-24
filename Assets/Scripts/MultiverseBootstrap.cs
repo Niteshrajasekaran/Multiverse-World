@@ -49,12 +49,21 @@ namespace MultiverseWorld
 
         private static void SpawnCamera(Transform target)
         {
-            var go = new GameObject("Third Person Camera");
-            var cam = go.AddComponent<Camera>();
-            cam.tag = "MainCamera";
+            // Reuse the scene camera so the generated world has one clear gameplay view.
+            Camera cam = Camera.main;
+            if (!cam)
+            {
+                var cameraObject = new GameObject("Third Person Camera");
+                cam = cameraObject.AddComponent<Camera>();
+                cam.tag = "MainCamera";
+            }
+
             cam.fieldOfView = 68f;
-            go.AddComponent<AudioListener>();
-            var rig = go.AddComponent<MultiverseCamera>();
+            if (!cam.GetComponent<AudioListener>())
+                cam.gameObject.AddComponent<AudioListener>();
+
+            var rig = cam.GetComponent<MultiverseCamera>();
+            if (!rig) rig = cam.gameObject.AddComponent<MultiverseCamera>();
             rig.target = target;
         }
     }
