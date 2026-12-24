@@ -58,9 +58,9 @@ namespace MultiverseWorld
             Part(PrimitiveType.Cube, "Glowing face visor", root, new Vector3(0f, 1.99f, 0.294f),
                 new Vector3(0.29f, 0.075f, 0.045f), glow);
 
-            Transform leftShoulder = Part(PrimitiveType.Sphere, "Left shoulder armor", root,
+            Part(PrimitiveType.Sphere, "Left shoulder armor", root,
                 new Vector3(-0.51f, 1.49f, 0f), new Vector3(0.34f, 0.26f, 0.34f), armor);
-            Transform rightShoulder = Part(PrimitiveType.Sphere, "Right shoulder armor", root,
+            Part(PrimitiveType.Sphere, "Right shoulder armor", root,
                 new Vector3(0.51f, 1.49f, 0f), new Vector3(0.34f, 0.26f, 0.34f), armor);
 
             Transform leftArm = MakeLimb(root, "Left arm", -0.49f, 1.40f, body, armor, dark);
