@@ -73,7 +73,7 @@ namespace MultiverseWorld
             if (rootRenderer) rootRenderer.enabled = false;
             var visualRoot = new GameObject(name + " - Visual Root");
             visualRoot.transform.SetParent(enemy.transform, false);
-            visualRoot.transform.localPosition = Vector3.down;
+            visualRoot.transform.localPosition = Vector3.down / enemy.transform.localScale.y;
             MultiverseVisualFactory.CreateEnemy(visualRoot.transform, name);
             enemy.AddComponent<MultiverseEnemy>().displayName = name;
         }
