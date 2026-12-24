@@ -54,7 +54,7 @@ namespace MultiverseWorld
             if (Input.GetKeyDown(KeyCode.Tab)) powerIndex = (powerIndex + 1) % powers.Length;
             Move();
             attackCooldown -= Time.deltaTime;
-            if (Input.GetMouseButton(0) && attackCooldown <= 0f)
+            if ((Input.GetMouseButton(0) || MultiverseMobileControls.BlastPressed) && attackCooldown <= 0f)
             {
                 Fire();
                 attackCooldown = 0.42f;
@@ -66,14 +66,16 @@ namespace MultiverseWorld
             var cam = Camera.main;
             Vector3 forward = cam ? Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized : transform.forward;
             Vector3 right = cam ? Vector3.ProjectOnPlane(cam.transform.right, Vector3.up).normalized : transform.right;
-            Vector3 input = Vector3.ClampMagnitude(forward * Input.GetAxisRaw("Vertical") + right * Input.GetAxisRaw("Horizontal"), 1f);
+            float h = Input.GetAxisRaw("Horizontal") + MultiverseMobileControls.MoveX;
+            float v = Input.GetAxisRaw("Vertical") + MultiverseMobileControls.MoveY;
+            Vector3 input = Vector3.ClampMagnitude(forward * Mathf.Clamp(v, -1f, 1f) + right * Mathf.Clamp(h, -1f, 1f), 1f);
             if (input.sqrMagnitude > 0.01f)
             {
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(input), 14f * Time.deltaTime);
             }
-            float speed = moveSpeed * (Input.GetKey(KeyCode.LeftShift) ? sprintMultiplier : 1f);
+            float speed = moveSpeed * ((Input.GetKey(KeyCode.LeftShift)) ? sprintMultiplier : 1f);
             if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;
-            if (controller.isGrounded && Input.GetKeyDown(KeyCode.Space)) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            if (controller.isGrounded && (Input.GetKeyDown(KeyCode.Space) || MultiverseMobileControls.JumpPressed)) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
             verticalVelocity += gravity * Time.deltaTime;
             controller.Move((input * speed + Vector3.up * verticalVelocity) * Time.deltaTime);
         }
