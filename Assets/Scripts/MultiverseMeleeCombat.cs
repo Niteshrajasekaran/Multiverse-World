@@ -19,8 +19,7 @@ namespace MultiverseWorld
 
         private MultiversePlayer player;
         private CharacterController controller;
-        private Transform leftArm;
-        private Transform rightArm;
+        private MultiverseCharacterRig characterRig;
         private float attackTimer;
         private float attackDuration;
         private float comboWindow;
@@ -28,28 +27,12 @@ namespace MultiverseWorld
         private float dodgeTimer;
         private float dodgeCooldown;
         private Vector3 dodgeDirection;
-        private Material armMaterial;
 
         private void Awake()
         {
             player = GetComponent<MultiversePlayer>();
             controller = GetComponent<CharacterController>();
-            armMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
-            armMaterial.color = new Color(0.075f, 0.12f, 0.17f);
-            leftArm = CreateArm("Left forearm", -0.39f);
-            rightArm = CreateArm("Right forearm", 0.39f);
-        }
-
-        private Transform CreateArm(string armName, float x)
-        {
-            var arm = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-            arm.name = armName + " - procedural combat rig";
-            arm.transform.SetParent(transform, false);
-            arm.transform.localScale = new Vector3(0.19f, 0.34f, 0.19f);
-            arm.transform.localPosition = new Vector3(x, 1.05f, 0.22f);
-            arm.GetComponent<Renderer>().material = armMaterial;
-            Destroy(arm.GetComponent<Collider>());
-            return arm.transform;
+            characterRig = GetComponentInChildren<MultiverseCharacterRig>();
         }
 
         private void Update()
@@ -129,17 +112,7 @@ namespace MultiverseWorld
             float t = attackDuration > 0f ? 1f - attackTimer / attackDuration : 1f;
             float swing = attackTimer > 0f ? Mathf.Sin(t * Mathf.PI) : 0f;
             float block = IsBlocking ? 1f : 0f;
-            Vector3 leftPos = new Vector3(-0.39f, 1.05f + block * 0.12f, 0.22f + block * 0.28f);
-            Vector3 rightPos = new Vector3(0.39f, 1.05f + block * 0.12f, 0.22f + block * 0.28f);
-            leftArm.localPosition = Vector3.Lerp(leftArm.localPosition, leftPos, 18f * Time.deltaTime);
-            rightArm.localPosition = Vector3.Lerp(rightArm.localPosition, rightPos, 18f * Time.deltaTime);
-            leftArm.localRotation = Quaternion.Slerp(leftArm.localRotation, Quaternion.Euler(-18f - swing * 48f, 0f, -18f), 18f * Time.deltaTime);
-            rightArm.localRotation = Quaternion.Slerp(rightArm.localRotation, Quaternion.Euler(-18f - swing * 48f, 0f, 18f), 18f * Time.deltaTime);
-            if (IsBlocking)
-            {
-                leftArm.localRotation = Quaternion.Slerp(leftArm.localRotation, Quaternion.Euler(-55f, 0f, -28f), 12f * Time.deltaTime);
-                rightArm.localRotation = Quaternion.Slerp(rightArm.localRotation, Quaternion.Euler(-55f, 0f, 28f), 12f * Time.deltaTime);
-            }
+            if (characterRig) characterRig.SetCombatPose(swing, IsBlocking);
         }
 
         public int MitigateDamage(int incoming)
@@ -149,9 +122,5 @@ namespace MultiverseWorld
             return Mathf.CeilToInt(incoming * blockDamageMultiplier);
         }
 
-        private void OnDestroy()
-        {
-            if (armMaterial) Destroy(armMaterial);
-        }
     }
 }
