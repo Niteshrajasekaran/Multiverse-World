@@ -10,7 +10,7 @@ Unity 6000.7.1f1 (Unity 6).
 - Keyboard movement, mouse-look camera, jump and sprint.
 - Elemental energy attacks with starter powers and cycling.
 - Hand-to-hand combat: three-hit light combo, heavy strike, blocking and directional dodge, with stamina and knockback.
-- Procedural forearm motion as a temporary combat visual; full-body motion-captured animation requires a rig/animation assets.
+- Procedural full-body walk and melee poses; motion-captured animation clips still require an authored rig and animation assets.
 - High-frame-rate defaults targeting up to 120 FPS, with reduced-cost shadows and quality settings.
 - Hostile creatures with health, pursuit and defeat rewards.
 - HUD for health, level, XP, selected power and controls.
