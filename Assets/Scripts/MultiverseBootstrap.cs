@@ -15,14 +15,14 @@ namespace MultiverseWorld
         private void Start()
         {
             if (FindFirstObjectByType<MultiversePlayer>() != null) return;
-            QualitySettings.vSyncCount = 1;
-            Application.targetFrameRate = 120;
+            
             BuildLighting();
             MultiverseWorldBuilder.Build();
             var player = new GameObject("Player - Wanderer");
             player.transform.position = new Vector3(0f, 2f, 0f);
             player.AddComponent<CharacterController>();
             player.AddComponent<MultiversePlayer>();
+            player.AddComponent<MultiverseMeleeCombat>();
             player.AddComponent<MultiverseHUD>();
             SpawnCamera(player.transform);
             for (int i = 0; i < 8; i++)
