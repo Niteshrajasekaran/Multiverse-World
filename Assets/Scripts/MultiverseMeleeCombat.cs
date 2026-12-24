@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace MultiverseWorld
 {
-    // Animation-ready combat controller with procedural placeholder arm motion.
-    // Replace the procedural arm transforms with an Animator rig when character assets are added.
+    // Combat controller that drives the procedural full-body starter character rig.
     public sealed class MultiverseMeleeCombat : MonoBehaviour
     {
         [Header("Combat tuning")]
@@ -17,7 +16,6 @@ namespace MultiverseWorld
         public float blockDamageMultiplier = 0.22f;
         public bool IsBlocking { get; private set; }
 
-        private MultiversePlayer player;
         private CharacterController controller;
         private MultiverseCharacterRig characterRig;
         private float attackTimer;
@@ -30,7 +28,6 @@ namespace MultiverseWorld
 
         private void Awake()
         {
-            player = GetComponent<MultiversePlayer>();
             controller = GetComponent<CharacterController>();
             characterRig = GetComponentInChildren<MultiverseCharacterRig>();
         }
@@ -111,7 +108,6 @@ namespace MultiverseWorld
         {
             float t = attackDuration > 0f ? 1f - attackTimer / attackDuration : 1f;
             float swing = attackTimer > 0f ? Mathf.Sin(t * Mathf.PI) : 0f;
-            float block = IsBlocking ? 1f : 0f;
             if (characterRig) characterRig.SetCombatPose(swing, IsBlocking);
         }
 
