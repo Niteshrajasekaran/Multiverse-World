@@ -22,8 +22,6 @@ namespace MultiverseWorld
         private void Update()
         {
             if (!Active) return;
-            LightPressed = HeavyPressed = DodgePressed = JumpPressed = BlastPressed = false;
-            MoveX = MoveY = 0f;
             if (Input.touchCount > 0)
             {
                 for (int i = 0; i < Input.touchCount; i++)
@@ -45,9 +43,15 @@ namespace MultiverseWorld
             }
         }
 
+        private void LateUpdate()
+        {
+            LightPressed = HeavyPressed = DodgePressed = JumpPressed = BlastPressed = false;
+        }
+
         private void OnGUI()
         {
             if (!Active) return;
+            if (Event.current.type == EventType.Layout) { MoveX = MoveY = 0f; BlockHeld = false; }
             if (buttonStyle == null)
             {
                 buttonStyle = new GUIStyle(GUI.skin.button);
