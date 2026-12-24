@@ -9,6 +9,8 @@ namespace MultiverseWorld
         private float yaw;
         private float pitch = 18f;
 
+        public void AddTouchLook(float horizontal, float vertical) { yaw += horizontal; pitch = Mathf.Clamp(pitch - vertical, -12f, 65f); }
+
         private void LateUpdate()
         {
             if (!target) return;
