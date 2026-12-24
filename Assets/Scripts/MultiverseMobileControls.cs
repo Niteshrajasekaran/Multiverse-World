@@ -17,7 +17,7 @@ namespace MultiverseWorld
         private int lookFinger = -1;
         private Vector2 lastLook;
 
-        public static bool Active => Application.isMobilePlatform;
+        public static bool Active => Application.isMobilePlatform || SystemInfo.deviceType == DeviceType.Handheld;
 
         private void Update()
         {
