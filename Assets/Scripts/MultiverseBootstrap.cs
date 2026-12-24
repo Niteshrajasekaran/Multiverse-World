@@ -49,6 +49,7 @@ namespace MultiverseWorld
         {
             var go = new GameObject("Third Person Camera");
             var cam = go.AddComponent<Camera>();
+            cam.tag = "MainCamera";
             cam.fieldOfView = 68f;
             go.AddComponent<AudioListener>();
             var rig = go.AddComponent<MultiverseCamera>();
