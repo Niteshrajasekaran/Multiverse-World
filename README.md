@@ -16,7 +16,9 @@ Unity 6000.7.1f1 (Unity 6).
 - HUD for health, level, XP, selected power and controls.
 - Platform-aware touch buttons for movement, jump, blast, punch, heavy attack, block and dodge.
 - Animated, skippable in-game tutorial with PC and touch instructions; press T to replay.
-- Assembled low-poly Wanderer and Rift Stalker/Voidling character silhouettes with armor, visor, glowing cores, limbs and a procedural walk/combat pose.\n- Runtime-generated floating rift-symbol sprites above hostile creatures.\n- Visuals are starter procedural art, not imported hand-authored sprite sheets or production character models.
+- Assembled low-poly Wanderer and Rift Stalker/Voidling character silhouettes with armor, visor, glowing cores, limbs and a procedural walk/combat pose.
+- Runtime-generated floating rift-symbol sprites above hostile creatures.
+- Visuals are starter procedural art, not imported hand-authored sprite sheets or production character models.
 
 ## Open the project
 1. Clone or download this repository.
